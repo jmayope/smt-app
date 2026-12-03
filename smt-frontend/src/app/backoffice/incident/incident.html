@@ -13,7 +13,7 @@
           <i class="fa-solid fa-triangle-exclamation text-danger"></i>
         </div>
         <div>
-          <div class="fs-4 fw-bold text-dark lh-1">8</div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.total}}</div>
           <div class="text-secondary small">Incidentes este mes</div>
         </div>
       </div>
@@ -28,7 +28,7 @@
           <i class="fa-solid fa-clock text-warning"></i>
         </div>
         <div>
-          <div class="fs-4 fw-bold text-dark lh-1">3</div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.unresolved}}</div>
           <div class="text-secondary small">Sin resolver</div>
         </div>
       </div>
@@ -43,7 +43,7 @@
           <i class="fa-solid fa-circle-check text-success"></i>
         </div>
         <div>
-          <div class="fs-4 fw-bold text-dark lh-1">5</div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.resolved}}</div>
           <div class="text-secondary small">Resueltos</div>
         </div>
       </div>
@@ -58,7 +58,7 @@
           <i class="fa-solid fa-file-shield text-primary"></i>
         </div>
         <div>
-          <div class="fs-4 fw-bold text-dark lh-1">2</div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.with_claim}}</div>
           <div class="text-secondary small">Con reclamo de seguro</div>
         </div>
       </div>
@@ -67,8 +67,12 @@
 </div>
 
 <!-- Panel principal -->
-<div class="card border-0 shadow-sm">
-  <div class="card-body">
+<div class="card border-0 shadow-sm" >
+  <div class="card-body text-center" *ngIf="!incidents.length">
+    <i class="fa fa-times fa-2x text-danger"></i><br>
+    No tienes incidentes registrados
+  </div>
+  <div class="card-body" *ngIf="incidents.length">
 
     <!-- Filtros -->
     <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
@@ -162,7 +166,7 @@
     </div>
 
     <!-- Paginación -->
-    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between pt-3 mt-2 border-top">
+    <!-- <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between pt-3 mt-2 border-top">
       <span class="text-secondary small">Mostrando 1–5 de 8 incidentes</span>
       <nav>
         <ul class="pagination pagination-sm mb-0">
@@ -172,7 +176,7 @@
           <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
         </ul>
       </nav>
-    </div>
+    </div> -->
 
   </div>
 </div>

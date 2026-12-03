@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Supabase } from '../../services/supabase';
 import { firstValueFrom, Subject } from 'rxjs';
-import { messageAlert, VEHICLE_TYPES, VEHICLES } from '../../constants';
+import { messageAlert, TYPES, VEHICLE_TYPES, VEHICLES } from '../../constants';
 import { Main } from '../../services/main';
 
 @Component({
@@ -37,9 +37,12 @@ export class NewVehicle implements OnInit {
   capacities: any[] = [25, 30, 35];
   user_loged: any;
   errors: any[] = [];
+  material_transporteds: any[] = [];
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.user_loged = this.Main.getSession();
+    let result_material_transporteds: any = await firstValueFrom(this.Supabase.select(TYPES, {filters: {category: 'MATERIAL_TRANSPORTED'}}));
+    this.material_transporteds = result_material_transporteds;
     if (this.vehicle) {
       this.new_vehicle = structuredClone(this.vehicle);
       this.new_vehicle.editing = true;
@@ -47,7 +50,7 @@ export class NewVehicle implements OnInit {
     } else {
       this.new_vehicle = {
         company_id: this.user_loged.currentCompany.id,
-        material_type: 'oro',
+        material_type: 'ORO',
         is_active: true,
         is_available: true,
         has_maintenance_scheduled: false

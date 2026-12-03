@@ -79,6 +79,11 @@ export class Backoffice implements OnInit {
       icon: 'fa fa-sliders',
       children: [
         {
+          label: 'Cotización',
+          icon: 'fa fa-money-bill',
+          route: '/backoffice/cotizacion'
+        },
+        {
           label: 'Reportes',
           icon: 'fa fa-file-lines',
           route: '/backoffice/reporte'
@@ -92,13 +97,15 @@ export class Backoffice implements OnInit {
     },
   ];
 
-  activeModule = sessionStorage.getItem('menuSelected') || 'Dashboard';
+  activeModule: any;
   userLoged: any;
 
   ngOnInit(): void {
+    this.activeModule = undefined;
     this.sidebarCollapsed = sessionStorage.getItem('collapsed') ? sessionStorage.getItem('collapsed') === '1' : false;
     this.userLoged = this.Main.getSession();
     console.log(this.userLoged);
+    this.activeModule = sessionStorage.getItem('menuSelected') || 'Dashboard';
     if (this.userLoged.currentCompany) {
       let operationModule = this.modules.find((m: any) => m.id === 'operation');
       operationModule!.children = operationModule?.children.filter((c: any) => c.id !== 999);

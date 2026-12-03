@@ -16,6 +16,9 @@ export const ROUTE_SEGMENTS = 'route_segments';
 export const TRANSPORT_ASSIGNMENTS = 'transport_assignments';
 export const INCIDENTS = 'incidents';
 export const DAILY_REPORTS = 'daily_reports';
+export const TYPES = 'types';
+export const QUOTES = 'quotes';
+export const QUOTE_MOVEMENTS = 'quote_movements';
 export const TOKEN_NAME = "smt-token";
 
 export const STATUS_PENDING = 'pending';

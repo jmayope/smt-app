@@ -75,7 +75,11 @@
     <div class="col-md-4">
       <div class="form-group">
         <small class="text-secondary">Material transportado</small>
-        <input type="text" name="material_type" [(ngModel)]="new_vehicle.material_type" class="form-control" placeholder="oro">
+        <select name="material_type" [(ngModel)]="new_vehicle.material_type" class="form-select">
+          <option [ngValue]="undefined">--SELECCIONE--</option>
+          <option *ngFor="let mt of material_transporteds" [ngValue]="mt.code">{{mt.name | uppercase}}</option>
+        </select>
+        <!-- <input type="text" name="material_type" [(ngModel)]="new_vehicle.material_type" class="form-control" placeholder="oro"> -->
       </div>
     </div>
     <div class="col-md-4">

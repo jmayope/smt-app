@@ -333,3 +333,28 @@ CREATE TABLE menu_by_roles(
     status BOOLEAN DEFAULT TRUE,
     create_at TIMESTAMP DEFAULT NOW()
 );
+
+create table quotes(
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_id UUID REFERENCES companies(id) ON DELETE CASCADE,
+  quote_date date not null,
+  material_type VARCHAR(50),
+  price_per_ton DECIMAL(10, 4),
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW(),
+  created_by UUID REFERENCES users(id)
+);
+
+create table quote_movements(
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_id UUID REFERENCES companies(id) ON DELETE CASCADE,
+  quote_id UUID REFERENCES quotes(id) ON DELETE CASCADE,
+  transport_assignment_id UUID REFERENCES transport_assignments(id) ON DELETE CASCADE,
+  material_type VARCHAR(50),
+  load_weight_tons DECIMAL(8, 2),
+  price_per_ton DECIMAL(10, 4),
+  total DECIMAL(10,4),
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW(),
+  created_by UUID REFERENCES users(id)
+);

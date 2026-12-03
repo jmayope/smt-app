@@ -1,0 +1,138 @@
+<!-- ==================================================================
+     new-quote.html  — Modal Cotización
+     ================================================================== -->
+<div class="modal-header">
+  <h4 class="modal-title pull-left">Configuración de Cotización</h4>
+  <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="modalRef.hide()">
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+<ul class="list-group list-group-flush">
+    <li class="list-group-item text-center" *ngIf="!quotes.length && !new_quote">
+        <i class="fa fa-times text-danger fa-2x"></i> <br>
+        No tienes registrado ninguna configuración de Cotización <br>
+        <button class="btn btn-sm btn-light text-primary" (click)="toggleQuote()">
+            <i class="fa fa-plus me-1"></i>Nueva Configuración
+        </button>
+    </li>
+    <li class="list-group-item" *ngIf="new_quote">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-8">
+                        {{new_quote.id ? 'Edita' : 'Nueva'}}&nbsp;Cotización
+                    </div>
+                    <div class="col-4 text-end">
+                        <button class="btn btn-sm btn-light text-danger" (click)="toggleQuote()">
+                            <i class="fa fa-times me-1"></i>Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <form #newQuoteForm="ngForm">
+                    <div class="row">
+                        <div class="col-3">
+                            <small class="text-secondary">Fecha</small>
+                            <input type="date" (change)="validateDate()" class="form-control form-control-sm" name="quote_date" [(ngModel)]="new_quote.quote_date" required>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-secondary">Material Transportado</small>
+                            <select name="material_type" (change)="validateDate()" [(ngModel)]="new_quote.material_type" class="form-select form-select-sm" required>
+                                <option [ngValue]="undefined">--SELECCIONE--</option>
+                                <option *ngFor="let mt of material_transporteds" [ngValue]="mt.code">{{mt.name | uppercase}}</option>
+                            </select>
+                        </div>
+                        <div class="col-3">
+                            <small class="text-secondary">Precio por Tonelada</small>
+                            <input type="number" class="form-control form-control-sm" name="price_per_ton" [(ngModel)]="new_quote.price_per_ton" required>
+                        </div>
+                        <div class="col-2 pt-2">
+                            <button class="btn btn-block btn-sm btn-primary" [disabled]="newQuoteForm.invalid || errors.length" (click)="saveQuote()">
+                                <i class="fa fa-save me-1"></i>Guardar
+                            </button>
+                        </div>
+                        <div class="col-12 mt-2 font-xs" *ngIf="errors.length">
+                            <div class="alert alert-danger p-1">
+                                <ol>
+                                    <li *ngFor="let e of errors">
+                                        <span class="badge bg-danger me-1">{{e.code}}</span>{{e.message}}
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </li>
+    <li class="list-group-item text-center" *ngIf="!new_quote">
+        <button class="btn btn-sm btn-light text-primary" (click)="toggleQuote()">
+            <i class="fa fa-plus me-1"></i>Nueva Configuración
+        </button>
+    </li>
+    <li class="list-group-item" *ngIf="quotes.length">
+        <div class="row">
+            <div class="col-2">
+                <strong>Fecha</strong>
+            </div>
+            <div class="col-3">
+                <strong>Material Transportado</strong>
+            </div>
+            <div class="col-3">
+                <strong>Precio por Tonelada</strong>
+            </div>
+            <div class="col-4 text-end">
+                <strong>Acciones</strong>
+            </div>
+        </div>
+    </li>
+    <li class="list-group-item" *ngFor="let q of quotes">
+        <div class="row">
+            <div class="col-2">
+                {{q.quote_date | date:'dd/MM/yyyy'}}
+            </div>
+            <div class="col-3">
+                {{q.material_type}}
+            </div>
+            <div class="col-3">
+                {{q.price_per_ton | number:'1.2-2'}}
+            </div>
+            <div class="col-4 text-end">
+                <button class="btn btn-sm btn-light text-primary" *ngIf="!new_quote" (click)="toggleQuote(q)">
+                    <i class="fa fa-edit"></i>
+                </button>
+                <button class="btn btn-sm btn-light text-danger" *ngIf="!new_quote" (click)="deleteQuote(q)">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </li>
+</ul>
+<!-- <div class="modal-body">
+  <div class="row">
+    <div class="col-12 text-center" *ngIf="quotes.length">
+        <i class="fa fa-times text-danger fa-2x"></i> <br>
+        No tienes registrado ninguna configuración de Cotización <br>
+        <button class="btn btn-sm btn-light text-primary">
+            <i class="fa fa-plus me-1"></i>Nueva Configuración
+        </button>
+    </div>
+    <div class="col-12" *ngIf="new_quote">
+
+    </div>
+    <div class="col-12" *ngIf="quotes.length">
+        <ul class="list-group">
+            li.list-group-item
+            <li class="list-group-item" *ngFor="let q of quotes">
+
+            </li>
+        </ul>
+    </div>
+  </div>
+</div> -->
+<!-- <div class="modal-footer text-center">
+  <button class="btn btn-primary" [disabled]="inserting" (click)="save()">
+    <i class="fa fa-save me-1"></i>Guardar
+  </button>
+</div> -->

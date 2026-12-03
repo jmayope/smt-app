@@ -262,3 +262,7 @@ h1,h2,h3,h4,h5,h6{
 .no-resize {
   resize: none;
 }
+
+.btn-block {
+  width: 100% !important;
+}

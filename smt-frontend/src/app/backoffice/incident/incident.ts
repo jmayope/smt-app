@@ -5,7 +5,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { INCIDENTS, messageAlert, ROUTES, TRANSPORT_ASSIGNMENTS, USERS, VEHICLES } from '../../constants';
+import { INCIDENTS, loadingAlert, messageAlert, ROUTES, TRANSPORT_ASSIGNMENTS, USERS, VEHICLES } from '../../constants';
 import { NewIncident } from '../../modals/new-incident/new-incident';
 import Swal from 'sweetalert2';
 
@@ -60,6 +60,7 @@ export class Incident implements OnInit {
   }
 
   async getIncidents() {
+    loadingAlert("Cargando información de Incidentes");
     this.incidents = [];
     let result_incidents: any = await firstValueFrom(
       this.Supabase.select(INCIDENTS, { filters: { company_id: this.user_loged.company_id } })
@@ -107,7 +108,7 @@ export class Incident implements OnInit {
       i.incident_type_label = this.incident_type_labels[i.incident_type] || i.incident_type;
       i.severity_label = this.severity_labels[i.severity] || i.severity;
     });
-
+    Swal.close();
     this.ChangeDetector.detectChanges();
   }
 

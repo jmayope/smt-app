@@ -1,0 +1,88 @@
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div
+          class="rounded-circle bg-danger bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width:46px;height:46px;">
+          <i class="fa-solid fa-triangle-exclamation text-danger"></i>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.total_quote_movements}}</div>
+          <div class="text-secondary small">Cotizaciones</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div
+          class="rounded-circle bg-warning bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width:46px;height:46px;">
+          <i class="fa-solid fa-clock text-warning"></i>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.total_material_transporteds}}</div>
+          <div class="text-secondary small">Material Transportado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div
+          class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width:46px;height:46px;">
+          <i class="fa-solid fa-circle-check text-success"></i>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.total_contribution_collected | number:'1.2-2'}}</div>
+          <div class="text-secondary small">Total de Cotizaciones Recaudadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div
+          class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width:46px;height:46px;">
+          <i class="fa-solid fa-file-shield text-primary"></i>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-dark lh-1">{{totals.total_quotes}}</div>
+          <div class="text-secondary small">Contizaciones Configuradas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm" >
+  <!-- <div class="card-body text-center">
+    <i class="fa fa-times fa-2x text-danger"></i><br>
+    No tienes incidentes registrados
+  </div> -->
+  <div class="card-body">
+    <div class="row">
+      <div class="col-8"></div>
+      <div class="col-4 text-end">
+        <button class="btn btn-light text-primary" (click)="toggleQuote()">
+          <i class="fa fa-cog me-1"></i>
+          <span *ngIf="!quotes.length">Configura aqui</span>
+          <span *ngIf="quotes.length">Configuración</span>
+        </button>
+      </div>
+      <div class="col-12 text-center" *ngIf="!quote_movements.length">
+        <i class="fa fa-times fa-2x text-danger"></i><br>
+        No tienes Cotizaciones registradas
+      </div>
+      <div class="col-12" *ngIf="quote_movements.length">
+
+      </div>
+    </div>
+  </div>
+</div>  

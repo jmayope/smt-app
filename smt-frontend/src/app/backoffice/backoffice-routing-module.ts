@@ -14,6 +14,7 @@ import { SubscriptionModel } from './subscription-model/subscription-model';
 import { Profile } from './profile/profile';
 import { Settings } from './settings/settings';
 import { NewRouteMap } from './new-route-map/new-route-map';
+import { Quote } from './quote/quote';
 
 export const routes: Routes = [
   {
@@ -69,6 +70,11 @@ export const routes: Routes = [
           path: 'reporte',
           component: Report,
           data: { title: 'Reportes' }
+      },
+      {
+          path: 'cotizacion',
+          component: Quote,
+          data: { title: 'Cotización' }
       },
       {
           path: 'modelo-de-subscripcion',
