@@ -3,7 +3,7 @@
      ================================================================== -->
 
 <!-- Encabezado -->
-<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4 d-print-none">
   <div>
     <h4 class="mb-0">Dashboard</h4>
     <small class="text-secondary">Resumen de la operación al {{ today | date:'dd/MM/yyyy' }}</small>
@@ -14,7 +14,7 @@
 </div>
 
 <!-- Carga inicial -->
-<div class="text-center py-5" *ngIf="!loaded">
+<div class="text-center py-5 d-print-none" *ngIf="!loaded">
   <div class="spinner-border text-primary" role="status"></div>
   <div class="text-secondary mt-2">Cargando información...</div>
 </div>

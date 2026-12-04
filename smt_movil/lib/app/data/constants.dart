@@ -17,6 +17,13 @@ const List<Color> profileColors = [
   AppColors.navyLight,
 ];
 
+String formatShortDate(DateTime date) {
+  final year = date.year.toString().padLeft(4, '0');
+  final month = date.month.toString().padLeft(2, '0');
+  final day = date.day.toString().padLeft(2, '0');
+
+  return '$year-$month-$day';
+}
 
 
 String formatDateToYYYYMMDD(DateTime date) {
@@ -80,6 +87,32 @@ String timeAgo(DateTime dateTime) {
   return isFuture ? 'En ${years} años' : 'Hace ${years} años';
 }
 
+String? getQuoteDate(
+  List<String> dates,
+  String quoteDate,
+) {
+  if (dates.isEmpty) return null;
+
+  final targetDate = DateTime.parse(quoteDate);
+
+  final sortedDates = [...dates]
+    ..sort((a, b) => DateTime.parse(a).compareTo(
+          DateTime.parse(b),
+        ));
+
+  for (final date in sortedDates) {
+    final currentDate = DateTime.parse(date);
+
+    // Fecha exacta o fecha posterior más próxima
+    if (!currentDate.isBefore(targetDate)) {
+      return date;
+    }
+  }
+
+  // Si no hay fecha posterior, devuelve la última disponible
+  return sortedDates.last;
+}
+
 Color getRandomColor() {
   final random = Random();
 
@@ -126,3 +159,7 @@ const String DAILY_REPORTS = 'daily_reports';
 const String VEHICLE_USAGE_STATS = 'vehicle_usage_stats';
 const String MENUS = 'menus';
 const String MENU_BY_ROLES = 'menu_by_roles';
+const String TYPES = 'types';
+const String QUOTES = 'quotes';
+const String QUOTE_MOVEMENTS = 'quote_movements';
+

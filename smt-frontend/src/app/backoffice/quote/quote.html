@@ -1,4 +1,4 @@
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 d-print-none">
   <div class="col-6 col-lg-3">
     <div class="card border-0 shadow-sm h-100">
       <div class="card-body d-flex align-items-center gap-3">
@@ -61,7 +61,7 @@
   </div>
 </div>
 
-<div class="card border-0 shadow-sm" >
+<div class="card border-0 shadow-sm">
   <!-- <div class="card-body text-center">
     <i class="fa fa-times fa-2x text-danger"></i><br>
     No tienes incidentes registrados
@@ -80,9 +80,139 @@
         <i class="fa fa-times fa-2x text-danger"></i><br>
         No tienes Cotizaciones registradas
       </div>
-      <div class="col-12" *ngIf="quote_movements.length">
+      <div class="col-12 mt-3" *ngIf="quote_movements.length">
+        <div class="row">
+          <div class="col-3 d-print-none">
+            <div class="card">
+              <div class="card-header">Filtros</div>
+              <div class="card-body pt-1">
+                <div class="row">
+                  <div class="col-12">
+                    <small class="text-secondary">Ruta</small>
+                    <select name="route" (change)="changeFilters()" [(ngModel)]="filters.route" class="form-select form-select-sm">
+                      <option [ngValue]="undefined">--TODAS--</option>
+                      <option *ngFor="let r of routes" [ngValue]="r">{{r.name | uppercase}}</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <small class="text-secondary">Vehiculo</small>
+                    <select name="vehicle" (change)="changeFilters()" [(ngModel)]="filters.vehicle" class="form-select form-select-sm">
+                      <option [ngValue]="undefined">--TODOS--</option>
+                      <option *ngFor="let v of vehicles" [ngValue]="v">{{v.license_plate | uppercase}} - {{v.brand |
+                        uppercase}} - {{v.model | uppercase}}</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <small class="text-secondary">Conductor</small>
+                    <select name="driver" (change)="changeFilters()" [(ngModel)]="filters.driver" class="form-select form-select-sm">
+                      <option [ngValue]="undefined">--TODOS--</option>
+                      <option *ngFor="let d of drivers" [ngValue]="d">{{d.last_name | uppercase}} {{d.first_name |
+                        titlecase}}</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <small class="text-secondary">Material Transportado</small>
+                    <select name="material_type" (change)="changeFilters()" [(ngModel)]="filters.material_type" class="form-select form-select-sm">
+                      <option [ngValue]="undefined">--TODOS--</option>
+                      <option *ngFor="let mt of material_transporteds" [ngValue]="mt">{{mt.name | uppercase}}</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <small class="text-secondary">Desde</small>
+                    <div class="input-group">
+                      <input type="date" name="start_date" (change)="changeFilters()" [(ngModel)]="filters.start_date" class="form-control form-control-sm">
+                      <button class="btn btn-light text-danger" (click)="resetDate('start_date')" *ngIf="filters.start_date">
+                        <i class="fa fa-times"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <small class="text-secondary">Hasta</small>
+                    <div class="input-group">
+                      <input type="date" name="end_date" (change)="changeFilters()" [min]="filters.start_date" [disabled]="!filters.start_date" [(ngModel)]="filters.end_date" class="form-control form-control-sm">
+                      <button class="btn btn-light text-danger" (click)="resetDate('end_date')" *ngIf="filters.end_date">
+                        <i class="fa fa-times"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-9" *ngIf="user_loged">
+            <section id="seccion-imprimible">
 
+              <!-- Encabezado -->
+              <header class="encabezado d-flex justify-content-between align-items-center">
+                <div>
+                  <h2 class="h5 mb-0">{{user_loged.currentCompany.name | uppercase}}</h2>
+                  <small class="text-muted">RUC {{user_loged.currentCompany.ruc}} · {{user_loged.currentCompany.address | titlecase}}</small>
+                </div>
+                <div class="text-end">
+                  <small class="text-muted">Documento N.º 0001-2026</small>
+                </div>
+              </header>
+
+              <!-- Título -->
+              <h1 class="h3 text-center mb-4">Reporte de Cotización</h1>
+
+              <!-- Datos de fecha -->
+              <div class="row mb-4">
+                <div class="col-6">
+                  <strong>Fecha de emisión:</strong> {{current_date | date:'dd/MM/yyyy'}}
+                </div>
+                <div class="col-6 text-end" *ngIf="filters.start_date">
+                  <strong>Periodo:</strong> {{filters.start_date | date:'dd/MM/yyyy'}} <span *ngIf="filters.end_date"> al {{filters.end_date | date: 'dd/MM/yyyy'}}</span>
+                </div>
+              </div>
+
+              <!-- Tabla de datos -->
+              <div class="table-responsive font-xs">
+                <table class="table table-bordered table-striped tabla-datos align-middle">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Asignación</th>
+                      <th>Ruta</th>
+                      <th class="">Vehículo</th>
+                      <th class="">Conductor</th>
+                      <th class="">M. Tranp.</th>
+                      <th class="text-end">Precio unit.</th>
+                      <th class="text-end">Tn</th>
+                      <th class="text-end">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let qm of quote_movements_filtereds; let index = index">
+                      <td>{{index + 1}}</td>
+                      <td>{{qm.transport_assignment.assignment_date | date:'dd/MM/yyyy'}}</td>
+                      <td class="">{{qm.route.name | uppercase}}</td>
+                      <td class="">{{qm.vehicle.license_plate | uppercase}} - {{qm.vehicle.brand | uppercase}} - {{qm.vehicle.model | uppercase}}</td>
+                      <td class="">{{qm.driver.last_name | uppercase}} {{qm.driver.first_name | titlecase}}</td>
+                      <td class="">{{qm.material_type}}</td>
+                      <td class="text-end">S/ {{qm.price_per_ton | number:'1.2-2'}}</td>
+                      <td class="text-end">{{qm.load_weight_tons | number:'1.2-2'}}</td>
+                      <td class="text-end">{{qm.total | number:'1.2-2'}}</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="fw-bold">
+                      <td colspan="8" class="text-end">Total</td>
+                      <td class="text-end">S/ {{resume.total | number:'1.2-2'}}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- Pie opcional -->
+              <footer class="mt-4 text-center text-muted small">
+                Documento generado el {{now | date:'dd/MM/yyyy hh:mm a'}}
+              </footer>
+
+            </section>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>  
+</div>

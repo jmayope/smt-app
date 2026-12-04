@@ -1,0 +1,10 @@
+{
+    "id?": "f1e8d957-f067-40ce-9d2d-577720bcbe4f",
+    "company_id?": "041de7cc-cc3f-4134-9ddc-d03a72cec930",
+    "quote_date?": "2026-12-01",
+    "material_type?": "ORO",
+    "price_per_ton?": 150.5000,
+    "created_at?": "@datetime",
+    "updated_at?": "@datetime",
+    "created_by?": "84503341-0f54-40ae-a485-1a02b8a5c8eb"
+}

@@ -14,13 +14,13 @@
        SIDEBAR
        ========================================================= -->
   <aside
-    class="sidebar"
+    class="sidebar d-print-none"
     [class.collapsed]="sidebarCollapsed"
     [class.mobile-open]="mobileSidebarOpen">
 
 
     <!-- ================= BRAND ================= -->
-    <div class="sidebar-brand">
+    <div class="sidebar-brand d-print-none">
 
       <svg
         class="mt-logo-mark"
@@ -61,7 +61,7 @@
     <!-- =====================================================
          NAVEGACIÓN
          ===================================================== -->
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav d-print-none">
       <ng-container *ngFor="let m of modules">
         <div class="sidebar-section-label">
           {{m.name}}
@@ -88,7 +88,7 @@
     <!-- =====================================================
          SIDEBAR FOOTER
          ===================================================== -->
-    <div class="sidebar-footer">
+    <div class="sidebar-footer d-print-none">
 
       <button
         type="button"
@@ -122,7 +122,7 @@
     <!-- =======================================================
          TOPBAR
          ======================================================= -->
-    <header class="topbar">
+    <header class="topbar d-print-none">
 
 
       <!-- ================= TÍTULO ================= -->
@@ -297,7 +297,7 @@
 
 
       <!-- Breadcrumb -->
-      <div class="breadcrumb-bar">
+      <div class="breadcrumb-bar d-print-none">
 
         <a
           [routerLink]="['/backoffice/tablero']"

@@ -354,7 +354,18 @@ class HomeView extends GetView<HomeController> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildActiveRouteCard(),
+                  controller.todayRoutes.isEmpty ?
+                    Center(
+                      child: Column(
+                        children: [
+                          Icon(Icons.close, color: Colors.redAccent,),
+                          Text("No tienes asignaciones pendientes o en proceso")
+                        ],
+                      ),
+                    )
+                  :
+                    _buildActiveRouteCard()
+                  ,
                   // const SizedBox(height: 24),
                   // _buildSectionTitle('ACCESO RÁPIDO'),
                   // const SizedBox(height: 12),
@@ -568,7 +579,7 @@ class HomeView extends GetView<HomeController> {
         );
       }
  
-      final items = controller.todayRoutes;
+      final items = controller.transportAssignments;
       if (items.isEmpty) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),

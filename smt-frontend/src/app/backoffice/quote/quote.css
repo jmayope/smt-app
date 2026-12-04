@@ -1,0 +1,71 @@
+/* ===== Estilos de la sección imprimible (pantalla) ===== */
+#seccion-imprimible {
+    background: #fff;
+    color: #212529;
+    padding: 2rem;
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+}
+
+#seccion-imprimible .encabezado {
+    border-bottom: 2px solid #212529;
+    padding-bottom: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+#seccion-imprimible .tabla-datos thead th {
+    background: #212529;
+    color: #fff;
+}
+
+/* ===== Estilos de impresión / exportar a PDF ===== */
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    /* Oculta todo el contenido de la página... */
+    body * {
+        visibility: hidden;
+    }
+
+    /* ...excepto la sección imprimible y todo lo que contiene */
+    #seccion-imprimible,
+    #seccion-imprimible * {
+        visibility: visible;
+    }
+
+    /* Coloca la sección al inicio de la hoja */
+    #seccion-imprimible {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    /* Fuerza que se impriman los colores de fondo (encabezado de la tabla) */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Evita que una fila se parta entre dos páginas y repite el encabezado de la tabla */
+    #seccion-imprimible tr {
+        page-break-inside: avoid;
+    }
+
+    #seccion-imprimible thead {
+        display: table-header-group;
+    }
+
+    /* Elementos que nunca deben imprimirse dentro de la sección */
+    .no-imprimir {
+        display: none !important;
+    }
+}

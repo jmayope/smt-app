@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:quiver/core.dart';
 import 'package:smt_movil/app/data/constants.dart';
+import 'package:smt_movil/app/data/preference.service.dart';
 import 'package:smt_movil/app/data/supabase.service.dart';
 import 'package:smt_movil/app/routes/app_pages.dart';
 import 'package:smt_movil/models/index.dart';
@@ -18,7 +19,7 @@ class RouteActiveController extends GetxController {
   final sendingSos = false.obs;
   final currentTransportAssignment = TransportAssignment().obs;
   final currentRouteSegment = RouteSegment().obs;
-
+  final routeSegments = <RouteSegment>[].obs;
   final parameters = Get.arguments;
 
   final completedStops = int.parse('0').obs;
@@ -42,6 +43,8 @@ class RouteActiveController extends GetxController {
   final location = Location();
   final routeFromTo = <LatLng>[].obs;
   final hasBegining = false.obs;
+
+  final userLoged = User().obs;
 
   @override
   void onInit() {
@@ -72,6 +75,7 @@ class RouteActiveController extends GetxController {
   }
 
   Future<void> getInitialData() async {
+    userLoged.value = await PreferenceService.getSession();
     currentTransportAssignment.value = parameters["transportAssignment"];
     
     if (currentTransportAssignment.value.status == STATUS_PENDING) {
@@ -98,7 +102,7 @@ class RouteActiveController extends GetxController {
       return;
     }
     List<RouteSegment> allSegments = (segments as Iterable).map((s) => RouteSegment.fromJson(s)).toList();
-
+    routeSegments.value = allSegments;
     final pointIds = <String>{
       ...allSegments.map((s) => s.toPointId!),
       ...allSegments.map((s) => s.fromPointId!),
@@ -289,7 +293,55 @@ class RouteActiveController extends GetxController {
     }
 
     // VERIFICAR SI ES EL ULTIMO y GUARDAR EN COTIZACIÓN (SI TUVIERA)
+    print(routeSegments.length);
+    print(currentRouteSegment.value.toJson());
+    print("currentRouteSegment.value.segmentOrder! == routeSegments.length -1");
+    print(currentRouteSegment.value.segmentOrder! == routeSegments.length -1);
+    if (currentRouteSegment.value.segmentOrder! == routeSegments.length -1) {
+      print("último segmento");
 
+      final result_quotes = await supabase.select(QUOTES, filters: {"company_id": currentTransportAssignment.value.companyId, "material_type": currentTransportAssignment.value.materialType});
+      List<Quote> quotes = (result_quotes as Iterable).map((q) => Quote.fromJson(q)).toList();
+      String? quoteDateSelected = getQuoteDate(quotes.map((q) => q.quoteDate!).toList(), formatShortDate(currentTransportAssignment.value.assignmentDate!));
+
+      if (quoteDateSelected != null) {
+        Quote quoteSelected = quotes.singleWhere((q) => q.quoteDate == quoteDateSelected);
+        
+        final newQuoteMovement = {
+          "company_id": currentTransportAssignment.value.companyId,
+          "quote_id": quoteSelected.id,
+          "transport_assignment_id": currentTransportAssignment.value.id,
+          "material_type": currentTransportAssignment.value.materialType,
+          "load_weight_tons": currentTransportAssignment.value.loadWeightTons,
+          "price_per_ton": quoteSelected.pricePerTon,
+          "total": (currentTransportAssignment.value.loadWeightTons! * quoteSelected.pricePerTon!).toPrecision(2),
+          "created_by": userLoged.value.id
+        };
+
+        final resultQuoteMovement = await supabase.insert(QUOTE_MOVEMENTS, newQuoteMovement);
+
+        final updateVehicle = {
+          "is_available": true
+        };
+
+        final resultUpdateVehicle = await supabase.update(VEHICLES, currentTransportAssignment.value.vehicleId, updateVehicle);
+        
+      }
+
+      print("Completo viaje");
+      // COMPLETAMOS EL VIAJE -> UPDATE TRANSPORT ASSIGNMENT => STATUS COMPLETED
+      final updateTransportAssignment = {
+        "status": STATUS_COMPLETED,
+        "is_completed": true
+      };
+
+      final resultUpdateTransportAssignment = await supabase.update(TRANSPORT_ASSIGNMENTS, currentTransportAssignment.value.id, updateTransportAssignment);
+
+
+
+
+
+    }
     Get.snackbar("Éxito", "Recorrido completado");
     Get.offAllNamed(Routes.HOME);
   }

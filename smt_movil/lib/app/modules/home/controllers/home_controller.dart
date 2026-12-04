@@ -41,45 +41,59 @@ class HomeController extends GetxController {
 
     final resultTransportAssignments = await supabase.select(TRANSPORT_ASSIGNMENTS, filters: {"driver_id": userLoged.value.id, "status": [STATUS_PENDING, STATUS_IN_PROGRESS, STATUS_COMPLETED]});
     transportAssignments.value = (resultTransportAssignments as Iterable).map((ta) => TransportAssignment.fromJson(ta)).toList();
+    print("transportAssignments.length");
+    print(transportAssignments.length);
     if (transportAssignments.isNotEmpty) {
       
-
       final startOfDay = DateTime(now.year, now.month, now.day);                    // 00:00:00.000
       final endOfDay   = DateTime(now.year, now.month, now.day, 23, 59, 59, 999);  // 23:59:59.999
       assignedCount.value = transportAssignments.length;
 
-      todayRoutes.value = transportAssignments.where((t) {
+      todayRoutes.value = transportAssignments.where((t) => [STATUS_PENDING, STATUS_IN_PROGRESS].contains(t.status)).toList().where((t) {
         final d = t.assignmentDate;
         return d != null && !d.isBefore(startOfDay) && !d.isAfter(endOfDay);
       }).toList();
 
-      final resultRoutes = await supabase.select(ROUTES, filters: {"id": todayRoutes.map((t) => t.routeId!).toSet().toList()});
-      
-      for (var i = 0; i < todayRoutes.length; i++) {
-        TransportAssignment transport = todayRoutes[i];
-        RouteMap routeFound = (resultRoutes as Iterable).map((r) => RouteMap.fromJson(r)).toList().singleWhere((r) => r.id == transport.routeId);
-        todayRoutes[i] = todayRoutes[i].copyWith(route: Optional.of(routeFound));
-        if (transport.id == todayRoutes[i].id) {
-          activeRoute.value = todayRoutes[i].route!;
+      final resultRoutes = await supabase.select(ROUTES, filters: {"id": transportAssignments.map((t) => t.routeId!).toSet().toList()});
+      print("resultRoutes.length");
+      print(resultRoutes.length);
+      List<RouteMap> routes = (resultRoutes as Iterable).map((r) => RouteMap.fromJson(r)).toList();
+      for (var i = 0; i < transportAssignments.length; i++) {
+        TransportAssignment transport = transportAssignments[i];
+        print("transport");
+        print(transport.toJson());
+        print("--------------");
+        RouteMap routeFound = routes.singleWhere((r) => r.id == transport.routeId);
+        transportAssignments[i] = transportAssignments[i].copyWith(route: Optional.of(routeFound));
+        print("transportAssignments[i].toJson()");
+        print(transportAssignments[i].toJson());
+        if (transport.id == transportAssignments[i].id) {
+          activeRoute.value = transportAssignments[i].route!;
         }
       }
 
-      currentTransportAssignment.value = todayRoutes.singleWhere((ta) => ta.status == STATUS_IN_PROGRESS, orElse: () => TransportAssignment());
+      currentTransportAssignment.value = transportAssignments.singleWhere((ta) => ta.status == STATUS_IN_PROGRESS, orElse: () => TransportAssignment());
       if (currentTransportAssignment.value.id != null) {
         hasActive.value = true;
+      } else {
+        currentTransportAssignment.value = transportAssignments.singleWhere((ta) => ta.status == STATUS_PENDING, orElse: () => TransportAssignment());
+        hasActive.value = true;
       }
+      completedCount.value = transportAssignments.where((ta) => ta.status == STATUS_COMPLETED).length;
+      kmTotal.value = transportAssignments.where((ta) => ta.status == STATUS_COMPLETED).fold(0, (m, i) => i.route!.distanceKm!);
 
+      activeRoute.value = RouteMap(name: "Ruta en progreso - A -> B", progressText: "En camino");
+
+      print("todayRoutes.length");
       print(todayRoutes.length);
+      hasActive.value = todayRoutes.isNotEmpty;
+      print("hasActive.value");
+      print(hasActive.value);
       hasTransportAssignments.value = true;
     } else {
       assignedCount.value = 0;
       hasTransportAssignments.value = false;
     }
-    
-    completedCount.value = transportAssignments.where((ta) => ta.status == STATUS_COMPLETED).length;
-    kmTotal.value = transportAssignments.where((ta) => ta.status == STATUS_COMPLETED).fold(0, (m, i) => i.route!.distanceKm!);
-
-    activeRoute.value = RouteMap(name: "Ruta en progreso - A -> B", progressText: "En camino");
 
     loading.value = false;
   }
