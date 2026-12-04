@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Main } from '../../services/main';
 import { Supabase } from '../../services/supabase';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
@@ -20,7 +20,7 @@ import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
   templateUrl: './driver.html',
   styleUrl: './driver.css',
 })
-export class Driver {
+export class Driver implements OnInit {
 
   constructor(
     private Main: Main,

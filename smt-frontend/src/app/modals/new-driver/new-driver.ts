@@ -100,7 +100,7 @@ export class NewDriver implements OnInit {
       }
       messageAlert("Éxito", "Se actualizó correctamente el conductor", "success");
     } else {
-      this.new_driver.company_id = this.user_loged.company_id;
+      this.new_driver.company_id = this.user_loged.currentCompany.id;
       this.new_driver.role = 'conductor';
       let result_driver: any = await firstValueFrom(
         this.Supabase.insert(USERS, this.new_driver)
