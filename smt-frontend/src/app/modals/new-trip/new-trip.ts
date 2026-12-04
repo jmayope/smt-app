@@ -3,7 +3,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Supabase } from '../../services/supabase';
 import { Main } from '../../services/main';
 import { firstValueFrom, Subject } from 'rxjs';
-import { loadingAlert, messageAlert, ROUTE_POINTS, ROUTES, timeToDatetime, TRANSPORT_ASSIGNMENTS, USERS, VEHICLES } from '../../constants';
+import { loadingAlert, messageAlert, ROUTE_POINTS, ROUTES, timeToDatetime, TRANSPORT_ASSIGNMENTS, TYPES, USERS, VEHICLES } from '../../constants';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import moment from 'moment';
@@ -35,7 +35,7 @@ export class NewTrip implements OnInit {
   vehicles: any[] = [];
   drivers: any[] = [];
   supervisors: any[] = [];
-
+  material_transporteds: any[] = [];
   status_options: any[] = [
     { id: 'pending', name: 'Pendiente' },
     { id: 'in_progress', name: 'En progreso' },
@@ -57,7 +57,6 @@ export class NewTrip implements OnInit {
       this.new_trip = {
         company_id: this.user_loged.currentCompany.id,
         status: 'pending',
-        material_type: 'oro'
       };
       this.ChangeDetector.detectChanges();
     }
@@ -91,6 +90,9 @@ export class NewTrip implements OnInit {
       this.Supabase.select(USERS, { filters: { company_id: this.user_loged.company_id, role: 'supervisor', is_active: true } })
     );
     this.supervisors = result_supervisors;
+
+    let result_material_transporteds: any = await firstValueFrom(this.Supabase.select(TYPES, {filters: {category: 'MATERIAL_TRANSPORTED'}}));
+    this.material_transporteds = result_material_transporteds;
 
     this.ChangeDetector.detectChanges();
   }

@@ -150,7 +150,7 @@ export class Route implements OnInit {
       filters.company_id = this.user_loged.currentCompany.id;
     }
     let result_trips: any = await firstValueFrom(
-      this.Supabase.select(TRANSPORT_ASSIGNMENTS, { filters: filters })
+      this.Supabase.select(TRANSPORT_ASSIGNMENTS, { filters: filters, order: {column: 'assignment_date', direction: 'desc'} })
     );
     this.trips = result_trips;
     console.log(this.trips);

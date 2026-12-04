@@ -287,6 +287,9 @@ class RouteActiveController extends GetxController {
       Get.snackbar("Error", "No se pudo completar el recorrido. Vuelva a intentar");
       return;
     }
+
+    // VERIFICAR SI ES EL ULTIMO y GUARDAR EN COTIZACIÓN (SI TUVIERA)
+
     Get.snackbar("Éxito", "Recorrido completado");
     Get.offAllNamed(Routes.HOME);
   }
